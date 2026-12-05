@@ -129,6 +129,19 @@ export const JOURNEY_PHOTOS: MediaItem[] = [
 
 export const TRAINING_GALLERY: MediaItem[] = [
   {
+    id: 'tr-kotabharu-workwell-nov2026',
+    src: '/assets/aistudio/e0621395-c783-4d42-a666-7b83903ec4c5_197bde25.JPG',
+    title: 'Kemahiran Pejabat yang Sistematik & Profesional',
+    subtitle: 'Workwell Sdn Bhd · Jewels Hotel Kota Bharu',
+    date: '29 November 2026',
+    venue: 'Kota Bharu, Kelantan',
+    category: 'hr-communication',
+    secondaryCategory: 'schedule-2026',
+    hasEmbeddedCaption: false,
+    fit: 'contain',
+    aspect: 'landscape',
+  },
+  {
     id: 'tr-putrajaya-nov2026',
     src: '/assets/aistudio/ca8a03cd-4116-4a84-8013-19eb2b23d15d_268f2182.JPG',
     title: 'Pengendalian Siasatan Dalaman (Domestic Inquiry) dengan A.I',
