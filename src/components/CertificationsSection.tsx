@@ -11,11 +11,12 @@ interface CertificationsSectionProps {
 type CertFilter = 'all' | CertificateItem['category'];
 
 const CERT_TABS: { id: CertFilter; label: string }[] = [
-  { id: 'all', label: 'Semua Sijil (13)' },
+  { id: 'all', label: `Semua Sijil (${CERTIFICATIONS.length})` },
   { id: 'hrdcorp', label: 'HRD Corp / PSMB' },
   { id: 'isns', label: 'ISNS & GAANS' },
   { id: 'nfnlp', label: 'NFNLP USA' },
   { id: 'coaching-lab', label: 'Coaching & LAB' },
+  { id: 'osh-mental', label: 'OSH & Psikologi' },
 ];
 
 export function CertificationsSection({ onOpenLightbox }: CertificationsSectionProps) {
@@ -45,7 +46,7 @@ export function CertificationsSection({ onOpenLightbox }: CertificationsSectionP
               Arkib Sijil &amp; Pentauliahan Antarabangsa
             </h2>
             <p className="text-sm md:text-base text-[#4B5563] mt-2">
-              Kesemua 13 dokumen pentauliahan rasmi daripada HRD Corp, ISNS (USA), NFNLP (USA), ICF / OUM, GAANS (New Zealand), ABNLP dan Success Strategies (Canada) — klik mana-mana sijil untuk zum resolusi tinggi.
+              Kesemua {CERTIFICATIONS.length} dokumen pentauliahan rasmi daripada HRD Corp, ISNS (USA), NFNLP (USA), ICF / OUM, GAANS (New Zealand), ABNLP, Success Strategies (Canada), Solace, MSOSH, MHFA Malaysia dan NIOSH — klik mana-mana sijil untuk zum resolusi tinggi.
             </p>
           </div>
 

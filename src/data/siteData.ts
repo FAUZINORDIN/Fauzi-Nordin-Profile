@@ -18,7 +18,7 @@ export interface CertificateItem {
   title: string;
   issuer: string;
   year: string;
-  category: 'hrdcorp' | 'isns' | 'nfnlp' | 'coaching-lab';
+  category: 'hrdcorp' | 'isns' | 'nfnlp' | 'coaching-lab' | 'osh-mental';
   summary: string;
 }
 
@@ -64,7 +64,7 @@ export const HERO_METRICS = [
   { value: '30+', label: 'Tahun Pengalaman', detail: 'Kerajaan, Lebuhraya & Korporat' },
   { value: '1,000+', label: 'Kes Disiplin & DI', detail: 'Siasatan Dalaman & Mahkamah Perusahaan' },
   { value: '54+', label: 'Organisasi Klien', detail: 'Pelabuhan, GLC, Pembuatan & Universiti' },
-  { value: '13', label: 'Dokumen Pensijilan', detail: 'HRD Corp, ISNS USA, NFNLP USA & ICF' },
+  { value: '19', label: 'Dokumen Pensijilan', detail: 'HRD Corp, ISNS USA, NFNLP USA & ICF' },
 ];
 
 export const PORTRAITS: MediaItem[] = [
@@ -596,6 +596,60 @@ export const CERTIFICATIONS: CertificateItem[] = [
     year: '2011',
     category: 'coaching-lab',
     summary: 'Pentauliahan antarabangsa Language & Behaviour Profile untuk temuduga, kepimpinan & pengaruh.',
+  },
+  {
+    id: 'cert-iilc-muslim-life-coach',
+    src: '/images/site/img_37_iilc_2026.png',
+    title: 'Certified Muslim Life Coach (Islamically Integrated Life Coaching)',
+    issuer: 'Solace Islamic Mental Health Services',
+    year: '2026',
+    category: 'coaching-lab',
+    summary: 'Tamat 70 jam latihan Islamically Integrated Life Coaching (Julai – Oktober 2026) bersama pengajar utama Bela Khan & Ishaq bin Sadiq.',
+  },
+  {
+    id: 'cert-ir4-foundation-ttt',
+    src: '/assets/aistudio/SIJIL_CERTIFIED_IR4.0_FOUNDATION_TRAIN_THE_TRAINER_17c79efb.png',
+    title: 'Certified 4th Industrial Revolution Foundation — Train The Trainer',
+    issuer: 'AR Rayyan Consultancy & Powernode Solution',
+    year: '2020',
+    category: 'hrdcorp',
+    summary: 'Pentauliahan Train The Trainer (28–29 Feb & 1 Mac 2020) di RNR Hotel Universiti Tenaga Nasional (UNITEN), Kajang, Selangor.',
+  },
+  {
+    id: 'cert-pydc-youth-mentor',
+    src: '/assets/aistudio/Youth_Certificates_Mentor_cf358cb6.png',
+    title: 'Certificate of Appreciation — Mentor (Youth Entrepreneurship Challenge 2022)',
+    issuer: 'Penang Youth Development Corporation (PYDC)',
+    year: '2022',
+    category: 'coaching-lab',
+    summary: 'Pengiktirafan sumbangan cemerlang sebagai Mentor program Youth Entrepreneurship Challenge 2022 oleh Kerajaan Negeri Pulau Pinang & PYDC.',
+  },
+  {
+    id: 'cert-msosh-psychosocial',
+    src: '/images/site/img_38_msosh_2024.png',
+    title: 'Occupational Safety Psychosocial Hazard — Occupational Health & Wellbeing',
+    issuer: 'Malaysian Society for Occupational Safety and Health (MSOSH)',
+    year: '2024',
+    category: 'osh-mental',
+    summary: 'Latihan 10 CEP mengenai pengurusan risiko psikososial dan kesejahteraan kesihatan pekerjaan di MSOSH Academy, Shah Alam (17–18 Okt 2024).',
+  },
+  {
+    id: 'cert-mhfa-first-aider',
+    src: '/images/site/img_39_mhfa_2024.png',
+    title: 'Standard Mental Health First Aider',
+    issuer: 'Mental Health First Aid Malaysia (MMHA)',
+    year: '2024 – 2027',
+    category: 'osh-mental',
+    summary: 'Pentauliahan rasmi Standard Mental Health First Aider oleh Malaysian Mental Health Association (Sept 2024 – Ogos 2027).',
+  },
+  {
+    id: 'cert-niosh-psych-first-aid',
+    src: '/assets/aistudio/SIJIL_NIOSH_1_pertolongan_cemas_4c0d9430.png',
+    title: 'Kursus Pertolongan Cemas Psikologi Pekerjaan 2',
+    issuer: 'National Institute of Occupational Safety and Health (NIOSH)',
+    year: '2024',
+    category: 'osh-mental',
+    summary: 'Sijil kehadiran Kursus Pertolongan Cemas Psikologi Pekerjaan 2 anjuran NIOSH & Kementerian Sumber Manusia (2 Okt 2024).',
   },
 ];
 
