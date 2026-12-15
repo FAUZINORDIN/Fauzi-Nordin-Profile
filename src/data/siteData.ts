@@ -129,6 +129,19 @@ export const JOURNEY_PHOTOS: MediaItem[] = [
 
 export const TRAINING_GALLERY: MediaItem[] = [
   {
+    id: 'tr-pulau-carey-myhero-dec2026',
+    src: '/assets/aistudio/ae462607-0d83-4c97-a1dd-eae259d0c275_641fcbd6.JPG',
+    title: 'Empowering Collaboration and Teamwork at Workplace',
+    subtitle: 'My Hero Hypermarket Sdn Bhd · Amverton Cove Golf & Island Resort',
+    date: '14–15 Disember 2026',
+    venue: 'Pulau Carey, Selangor',
+    category: 'leadership-culture',
+    secondaryCategory: 'schedule-2026',
+    hasEmbeddedCaption: false,
+    fit: 'contain',
+    aspect: 'landscape',
+  },
+  {
     id: 'tr-kotabharu-workwell-nov2026',
     src: '/assets/aistudio/e0621395-c783-4d42-a666-7b83903ec4c5_197bde25.JPG',
     title: 'Kemahiran Pejabat yang Sistematik & Profesional',
