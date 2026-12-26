@@ -300,6 +300,22 @@ export const VIDEO_CLIPS: VideoClipItem[] = [
       'Pendekatan win-win: mencapai persetujuan tanpa merosakkan hubungan kerja atau perniagaan',
     ],
   },
+  {
+    id: 'vid-penyelesaian-masalah-keputusan',
+    src: '/assets/aistudio/Promosi-Penyelesaian-Masalah-dan-Keputusan_9ed39bf9.mp4',
+    poster: '/images/site/poster_penyelesaian_masalah_keputusan.jpg',
+    title: 'Kemahiran Menyelesaikan Masalah & Membuat Keputusan',
+    category: 'Penyelesaian Masalah & Keputusan',
+    duration: '1:36',
+    format: 'Kursus 2 Hari',
+    description:
+      'Ringkasan promosi kursus 2 hari Kemahiran Menyelesaikan Masalah & Membuat Keputusan — melatih peserta mencari punca sebenar masalah dan membuat pilihan yang adil serta sistematik merangkumi 13 modul praktikal.',
+    highlights: [
+      'Alat analisis praktikal: Analisa Kenapa, Brainstorming, Analisa Medan Daya & Ranking Method',
+      'Pemetaan punca dan keputusan: Prinsip Pareto 80:20, Rajah Tulang Ikan dan Kriteria Keputusan',
+      'Sesuai untuk pengurus, ketua jabatan, penyelia, eksekutif hingga pekerja barisan hadapan',
+    ],
+  },
 ];
 
 export const TRAINING_GALLERY: MediaItem[] = [
