@@ -83,7 +83,7 @@ export function VideoClipsSection() {
         ) : (
           <div
             className={`grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 ${
-              VIDEO_CLIPS.length >= 3 ? 'lg:grid-cols-3' : ''
+              VIDEO_CLIPS.length === 3 || VIDEO_CLIPS.length >= 5 ? 'lg:grid-cols-3' : ''
             }`}
           >
             {VIDEO_CLIPS.map((video) => (

@@ -172,6 +172,38 @@ export const VIDEO_CLIPS: VideoClipItem[] = [
       'Garis panduan kerahsiaan data, ketepatan, bias serta Mock Domestic Inquiry',
     ],
   },
+  {
+    id: 'vid-kepimpinan-penyeliaan',
+    src: '/assets/aistudio/Promosi-Kursus-Kepimpinan-dan-Penyeliaan_377c82c5.mp4',
+    poster: '/images/site/poster_kepimpinan_penyeliaan.jpg',
+    title: 'Kemahiran Kepimpinan & Penyeliaan',
+    category: 'Kepimpinan & Penyeliaan',
+    duration: '1:36',
+    format: 'Kursus 2 Hari',
+    description:
+      'Ringkasan promosi kursus 2 hari Kemahiran Kepimpinan & Penyeliaan untuk mencapai prestasi tinggi — merangkumi gaya kepimpinan situasi, teknik memahirkan pekerja serta modul praktikal bagi pengurus, ketua jabatan dan penyelia.',
+    highlights: [
+      'Gaya kepimpinan autokratik, demokratik, laissez-faire dan situasi',
+      'Tiga teknik memahirkan pekerja: directing, coaching dan kaunseling',
+      'Pendekatan permainan pengurusan, role play, penceritaan dan teknik NLP',
+    ],
+  },
+  {
+    id: 'vid-certified-professional-coach',
+    src: '/assets/aistudio/Promo-Certified-Professional-Coach_25b0321b.mp4',
+    poster: '/images/site/poster_cpc.jpg',
+    title: 'Certified Professional Coach (NFNLP, USA)',
+    category: 'Pensijilan Coaching Antarabangsa',
+    duration: '1:36',
+    format: '4 Hari · 30 Jam',
+    description:
+      'Ringkasan promosi program pensijilan antarabangsa Certified Professional Coach oleh National Federation of NLP (NFNLP, USA) — merangkumi asas coaching, teknik soalan berkualiti, alat NLP serta protokol GROW dan RESOLVE.',
+    highlights: [
+      'Asas coaching, membina rapport, active listening dan NLP Meta Model',
+      'Alat praktikal: Wheel of Life, Well-Formed Outcomes, Meta Programs & Logical Levels',
+      'Protokol GROW dan RESOLVE bersama latihan coaching, role play & kajian kes',
+    ],
+  },
 ];
 
 export const TRAINING_GALLERY: MediaItem[] = [
