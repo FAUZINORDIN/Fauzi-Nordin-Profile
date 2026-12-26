@@ -204,6 +204,86 @@ export const VIDEO_CLIPS: VideoClipItem[] = [
       'Protokol GROW dan RESOLVE bersama latihan coaching, role play & kajian kes',
     ],
   },
+  {
+    id: 'vid-self-leadership',
+    src: '/assets/aistudio/Promosi-Kursus-Self-Leadership__1__89165f2b.mp4',
+    poster: '/images/site/poster_self_leadership.jpg',
+    title: 'Self-Leadership: Memimpin Diri Sendiri',
+    category: 'Kepimpinan Diri & Mindset',
+    duration: '1:36',
+    format: '2 Hari · 14 Jam',
+    description:
+      'Ringkasan promosi kursus 2 hari Self-Leadership — membimbing peserta memimpin pemikiran, perasaan (state), kata-kata dan kelakuan untuk menetapkan matlamat yang jelas serta meningkatkan prestasi diri.',
+    highlights: [
+      'Kuasa kata-kata, self-talk serta makna yang membentuk prestasi',
+      'Personal Power Zone dan teknik Well-Formed Outcome',
+      'Nilai, kepercayaan, pengurusan emosi serta kesihatan mental',
+    ],
+  },
+  {
+    id: 'vid-collaboration-teamwork',
+    src: '/assets/aistudio/Promo-Collaboration-and-Teamwork_98419cea.mp4',
+    poster: '/images/site/poster_collaboration_teamwork.jpg',
+    title: 'Empowering Collaboration & Teamwork at Workplace',
+    category: 'Kolaborasi & Kerja Berpasukan',
+    duration: '1:36',
+    format: '2 Hari · 14 Jam',
+    description:
+      'Ringkasan promosi program latihan Empowering Collaboration & Teamwork at Workplace — merapatkan jurang komunikasi antara jabatan agar pasukan saling mendengar, mempercayai dan membuat keputusan demi matlamat organisasi.',
+    highlights: [
+      'Perbezaan dan sinergi antara teamwork dan collaboration merentas jabatan',
+      '7 modul daripada tanggungjawab diri, komunikasi, kepercayaan hingga sinergi produktiviti',
+      'Sesuai untuk ketua jabatan, pengurus, eksekutif, pegawai dan staf sokongan',
+    ],
+  },
+  {
+    id: 'vid-pasukan-berprestasi-tinggi',
+    src: '/assets/aistudio/Promosi-Kursus-Membina-Pasukan-Berprestasi-Tinggi_c6456a9d.mp4',
+    poster: '/images/site/poster_pasukan_berprestasi_tinggi.jpg',
+    title: 'Membina Pasukan Berprestasi Tinggi',
+    category: 'Kepimpinan Team Leader',
+    duration: '1:36',
+    format: '1 Hari · 7 Jam',
+    description:
+      'Ringkasan promosi latihan praktikal 1 hari untuk Team Leader di cawangan — membentuk kepimpinan rentak kerja melalui arahan yang jelas, delegasi, pemantauan, maklum balas coaching serta penyelesaian masalah operasi.',
+    highlights: [
+      'Simulasi arahan kerja jelas, briefing awal syif dan delegasi mengikut profil staf',
+      'Pemantauan susulan serta main peranan teguran, maklum balas dan coaching',
+      'Penyelesaian masalah dan keputusan operasi apabila tugasan tersasar',
+    ],
+  },
+  {
+    id: 'vid-basic-nlp-practitioner',
+    src: '/assets/aistudio/Promosi-Certified-Basic-NLP-Practitioner_d5c82ec1.mp4',
+    poster: '/images/site/poster_basic_nlp_practitioner.jpg',
+    title: 'Certified Basic NLP Practitioner',
+    category: 'Pensijilan NLP Antarabangsa',
+    duration: '1:36',
+    format: 'Kursus 6 Hari',
+    description:
+      'Ringkasan promosi program pensijilan 6 hari Pengamal Neuro Linguistic Programming (NLP) oleh National Federation of NLP (NFNLP, USA) — meneroka kuasa bahasa terhadap minda serta latihan kemahiran diri untuk mengawal emosi, membentuk matlamat dan berkomunikasi dengan berkesan (bukan pengganti rawatan atau kaunseling profesional).',
+    highlights: [
+      'Teknik praktikal: Anchoring, Ketajaman Deria, Circle of Excellence dan Ubah Sejarah Diri',
+      'Intervensi perubahan diri: Swish Pattern, Visual Squash, Fast Phobia serta Timeline',
+      'Sesuai untuk trainer, guru, jurujual, pegawai, ibu bapa dan pelajar',
+    ],
+  },
+  {
+    id: 'vid-5-minute-manager',
+    src: '/assets/aistudio/Promosi-The-5-Minute-Manager_784c4c70.mp4',
+    poster: '/images/site/poster_5_minute_manager.jpg',
+    title: 'The 5-Minute Manager',
+    category: 'Neuro-Semantics & Kepimpinan',
+    duration: '1:36',
+    format: '4 Hari · 30 Jam',
+    description:
+      'Ringkasan promosi program 4 hari The 5-Minute Manager: Developing Competence in Problem-Solving oleh Dr. L. Michael Hall (ISNS, USA) — melatih pengurus beralih daripada sekadar memberi jawapan kepada memimpin perbualan singkat berfokus untuk membina pemikir.',
+    highlights: [
+      '4 teras harian: The Experience, The Noise, The Windows dan The Finale',
+      'Kemahiran menyoal tepat (Meta-Model, Critical & Torpedo Questions) dan maklum balas prestasi',
+      'Peralihan budaya: daripada telling & controlling kepada questioning, empowering & accountability',
+    ],
+  },
 ];
 
 export const TRAINING_GALLERY: MediaItem[] = [
