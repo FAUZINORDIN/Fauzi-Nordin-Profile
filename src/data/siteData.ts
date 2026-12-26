@@ -284,6 +284,22 @@ export const VIDEO_CLIPS: VideoClipItem[] = [
       'Peralihan budaya: daripada telling & controlling kepada questioning, empowering & accountability',
     ],
   },
+  {
+    id: 'vid-negotiating-skills',
+    src: '/assets/aistudio/Promo-Negotiating-Skills_ccc6ef4b.mp4',
+    poster: '/images/site/poster_negotiating_skills.jpg',
+    title: 'Negotiating Skills',
+    category: 'Kemahiran Rundingan',
+    duration: '1:36',
+    format: '2 Hari · 14 Jam',
+    description:
+      'Ringkasan promosi kursus 2 hari Negotiating Skills — beralih daripada konfrontasi bersemuka kepada penyelesaian masalah secara bersama dengan meneroka titik temu (ZOPA & BATNA) agar perjanjian tercapai sambil memelihara hubungan jangka panjang.',
+    highlights: [
+      'Hari 1: Asas & persediaan rundingan, membina rapport, mendengar aktif serta BATNA dan ZOPA',
+      'Hari 2: Menangani bantahan, dua kajian kes praktikal, merungkai jalan buntu (deadlock) dan penutup rundingan',
+      'Pendekatan win-win: mencapai persetujuan tanpa merosakkan hubungan kerja atau perniagaan',
+    ],
+  },
 ];
 
 export const TRAINING_GALLERY: MediaItem[] = [
