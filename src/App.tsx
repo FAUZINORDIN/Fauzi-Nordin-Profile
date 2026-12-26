@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { JourneyBiodataSection } from './components/JourneyBiodataSection';
+import { VideoClipsSection } from './components/VideoClipsSection';
 import { TrainingGallerySection } from './components/TrainingGallerySection';
 import { ProgramsExperienceSection } from './components/ProgramsExperienceSection';
 import { CertificationsSection } from './components/CertificationsSection';
@@ -25,6 +26,7 @@ export default function App() {
       <main>
         <HeroSection onOpenLightbox={openLightbox} />
         <JourneyBiodataSection onOpenLightbox={openLightbox} />
+        <VideoClipsSection />
         <TrainingGallerySection onOpenLightbox={openLightbox} />
         <ProgramsExperienceSection />
         <CertificationsSection onOpenLightbox={openLightbox} />

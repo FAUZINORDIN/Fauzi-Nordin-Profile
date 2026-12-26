@@ -45,6 +45,18 @@ export interface ArticleItem {
   paragraphs: string[];
 }
 
+export interface VideoClipItem {
+  id: string;
+  src: string;
+  poster: string;
+  title: string;
+  category: string;
+  duration: string;
+  format: string;
+  description: string;
+  highlights: string[];
+}
+
 export const BRAND_LOGO = {
   src: '/images/site/img_01_75035c4375.png',
   alt: 'Fauzi Nordin Training, Coaching & Consulting Logo',
@@ -124,6 +136,41 @@ export const JOURNEY_PHOTOS: MediaItem[] = [
     date: 'My Journey',
     category: 'studio',
     aspect: 'landscape',
+  },
+];
+
+export const VIDEO_CLIPS: VideoClipItem[] = [
+  {
+    id: 'vid-akta-kerja-1955',
+    src: '/assets/aistudio/Promosi-Kursus-Akta-Kerja-1955_53aeb9d6.mp4',
+    poster: '/images/site/poster_akta_kerja_1955.jpg',
+    title: 'Akta Kerja 1955',
+    category: 'Undang-undang Buruh',
+    duration: '1:36',
+    format: 'Kursus 2 Hari',
+    description:
+      'Ringkasan promosi kursus Akta Kerja 1955 & Peraturan-peraturannya — merangkumi contoh pengiraan kerja lebih masa, pindaan utama berkuat kuasa 1 Januari 2023 serta isi kandungan latihan praktikal selama dua hari.',
+    highlights: [
+      'Contoh pengiraan kadar bayaran lebih masa (OT)',
+      'Pindaan 45 jam seminggu, 98 hari cuti bersalin & 60 hari penghospitalan',
+      'Rangka modul Hari 1 & Hari 2 bersama kajian kes dan role play',
+    ],
+  },
+  {
+    id: 'vid-siasatan-dalaman-ai',
+    src: '/assets/aistudio/Promosi-Kursus-Siasatan-Dalaman-AI_30600418.mp4',
+    poster: '/images/site/poster_siasatan_dalaman_ai.jpg',
+    title: 'Siasatan Dalaman (Domestic Inquiry) dengan A.I',
+    category: 'Siasatan Dalaman & A.I',
+    duration: '1:31',
+    format: 'Kursus 2 Hari',
+    description:
+      'Ringkasan promosi kursus 2 hari pengendalian Siasatan Dalaman yang adil, sistematik dan dibantu oleh A.I — dengan prinsip utama A.I membantu menyusun draf dan analisis, manakala manusia menyemak serta membuat keputusan.',
+    highlights: [
+      'Cara mengesan kelemahan draf pertuduhan dan menyemaknya dengan A.I',
+      '8 modul merangkumi pra-DI, prosiding, kes ex-parte hingga laporan dapatan',
+      'Garis panduan kerahsiaan data, ketepatan, bias serta Mock Domestic Inquiry',
+    ],
   },
 ];
 
