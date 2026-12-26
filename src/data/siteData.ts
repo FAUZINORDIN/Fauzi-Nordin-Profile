@@ -129,6 +129,32 @@ export const JOURNEY_PHOTOS: MediaItem[] = [
 
 export const TRAINING_GALLERY: MediaItem[] = [
   {
+    id: 'tr-klang-gaji-dec2026',
+    src: '/images/site/img_40_klang_gaji_dec2026.jpg',
+    title: 'Pengurusan & Pengiraan Gaji di Malaysia',
+    subtitle: 'SHA Upskill Training Academy · Bukit Tinggi, Klang',
+    date: '22–23 Disember 2026',
+    venue: 'Klang, Selangor',
+    category: 'labour-law',
+    secondaryCategory: 'schedule-2026',
+    hasEmbeddedCaption: false,
+    fit: 'contain',
+    aspect: 'landscape',
+  },
+  {
+    id: 'tr-seremban-cpc-dec2026',
+    src: '/assets/aistudio/1834aeb1-455e-4844-b003-4c2d3984d31f_a6ac05b0.JPG',
+    title: 'Certified Professional Coach, NFNLP, USA',
+    subtitle: 'Klana Resort Seremban',
+    date: '17–19 Disember 2026',
+    venue: 'Seremban, Negeri Sembilan',
+    category: 'leadership-culture',
+    secondaryCategory: 'schedule-2026',
+    hasEmbeddedCaption: false,
+    fit: 'contain',
+    aspect: 'landscape',
+  },
+  {
     id: 'tr-pulau-carey-myhero-dec2026',
     src: '/assets/aistudio/ae462607-0d83-4c97-a1dd-eae259d0c275_641fcbd6.JPG',
     title: 'Empowering Collaboration and Teamwork at Workplace',
