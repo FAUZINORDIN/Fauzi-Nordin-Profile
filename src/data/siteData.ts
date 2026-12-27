@@ -508,6 +508,38 @@ export const VIDEO_CLIPS: VideoClipItem[] = [
       'Merancang semula jadual mingguan selepas bersara merangkumi senaman, pembelajaran, perniagaan, komuniti, hobi, keluarga & rehat',
     ],
   },
+  {
+    id: 'vid-pengurusan-hr-ai',
+    src: '/assets/aistudio/Promosi-Pengurusan-Sumber-Manusia-dengan-AI_66954984.mp4',
+    poster: '/images/site/poster_pengurusan_hr_ai.jpg',
+    title: 'Pengurusan Sumber Manusia yang Berkesan & Praktikal dengan Bantuan AI',
+    category: 'Pengurusan HR & A.I',
+    duration: '1:36',
+    format: 'Kursus 2 Hari',
+    description:
+      'Ringkasan promosi kursus 2 hari Pengurusan Sumber Manusia yang Berkesan & Praktikal dengan bantuan AI — menggabungkan fungsi teras HR, latihan amali AI serta etika penggunaan data agar kerja HR lebih mudah sambil kekal teliti dan patuh undang-undang.',
+    highlights: [
+      'Merangkumi 8 fungsi utama HR: pengambilan, latihan, prestasi, gaji, pampasan, disiplin, perhubungan perusahaan & kebajikan',
+      'Bantuan AI praktikal: deskripsi kerja, soalan temu duga, pelan latihan & KPI, senarai semak audit gaji dan draf surat tunjuk sebab',
+      'Tiga perkara wajib dijaga: kerahsiaan data peribadi, semakan berat sebelah dan pengesahan setiap rujukan undang-undang',
+    ],
+  },
+  {
+    id: 'vid-critical-thinking',
+    src: '/assets/aistudio/Promosi-Critical-Thinking_7ccc527a.mp4',
+    poster: '/images/site/poster_critical_thinking.jpg',
+    title: 'Critical Thinking: Berfikir Jelas Sebelum Membuat Keputusan',
+    category: 'Pemikiran Kritikal & Keputusan',
+    duration: '1:36',
+    format: '15 Modul Praktikal',
+    description:
+      'Ringkasan promosi program Critical Thinking — melatih peserta mengenal pasti bias pemikiran, menyoal andaian dengan bukti serta menggunakan kaedah saintifik untuk membuat keputusan yang jelas dan tepat.',
+    highlights: [
+      'Kenal pasti perangkap pemikiran: kecondongan pengesahan, kecondongan autoriti, pemikiran hitam putih & umum secara berlebihan',
+      'Lima soalan semakan sebelum percaya: maksud, andaian, bukti, pandangan lain dan akibat keputusan',
+      'Kaedah saintifik 5 langkah merangkumi 15 modul termasuk peta pemikiran dan struktur hujah',
+    ],
+  },
 ];
 
 export const TRAINING_GALLERY: MediaItem[] = [
