@@ -396,6 +396,22 @@ export const VIDEO_CLIPS: VideoClipItem[] = [
       '5 modul: pendahuluan, definisi, pencegahan, prosedur aduan berahsia dan sokongan mangsa',
     ],
   },
+  {
+    id: 'vid-perundingan-perjanjian-bersama',
+    src: '/assets/aistudio/Promosi-Perundingan-dan-Perjanjian-Bersama_30360cd6.mp4',
+    poster: '/images/site/poster_perjanjian_bersama.jpg',
+    title: 'Perundingan dan Perjanjian Bersama',
+    category: 'Perhubungan Perusahaan',
+    duration: '1:36',
+    format: 'Kursus 2 Hari',
+    description:
+      'Ringkasan promosi kursus 2 hari Perundingan dan Perjanjian Bersama (Collective Agreement) untuk syarikat berkesatuan sekerja — menekankan kiraan kos langsung & tidak langsung, tempoh berkanun di bawah Akta Perhubungan Perusahaan 1967 serta strategi rundingan.',
+    highlights: [
+      'Tempoh berkanun Akta Perhubungan Perusahaan 1967: 14 hari jawab, 30 hari mula, minimum 3 tahun & 1 bulan serahan',
+      'Persediaan pra-rundingan: analisa cadangan kesatuan, kiraan kos 3 tahun, norma industri & mandat pengurusan',
+      'Empat kaedah rundingan dan persediaan jika berlaku deadlock ke JPP serta Mahkamah Perusahaan',
+    ],
+  },
 ];
 
 export const TRAINING_GALLERY: MediaItem[] = [
