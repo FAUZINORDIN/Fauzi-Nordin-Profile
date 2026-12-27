@@ -412,6 +412,22 @@ export const VIDEO_CLIPS: VideoClipItem[] = [
       'Empat kaedah rundingan dan persediaan jika berlaku deadlock ke JPP serta Mahkamah Perusahaan',
     ],
   },
+  {
+    id: 'vid-transformasi-warga-kerja',
+    src: '/assets/aistudio/Promosi-Menangani-dan-Transformasi-Warga-Kerja_351d2268.mp4',
+    poster: '/images/site/poster_transformasi_warga_kerja.jpg',
+    title: 'Menangani & Transformasi Warga Kerja yang Bermasalah',
+    category: 'Disiplin, Coaching & NLP',
+    duration: '1:36',
+    format: 'Kursus 2 Hari',
+    description:
+      'Ringkasan promosi kursus 2 hari Menangani & Transformasi Warga Kerja yang Bermasalah — menggabungkan pendekatan NLP, kaunseling, coaching dan prosedur undang-undang buruh untuk mencari punca sebenar serta membentuk perubahan secara sistematik.',
+    highlights: [
+      'Kenal pasti punca: ilmu (ajar), kemahiran (latih) atau sikap (fahami nilai & kepercayaan)',
+      'Pendekatan berperingkat: maklum balas, nasihat, enam langkah kaunseling serta model coaching',
+      'Laluan tindakan tatatertib jika tiada perubahan: nasihat, peringatan, surat tunjuk sebab & siasatan dalaman',
+    ],
+  },
 ];
 
 export const TRAINING_GALLERY: MediaItem[] = [
