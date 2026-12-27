@@ -316,6 +316,22 @@ export const VIDEO_CLIPS: VideoClipItem[] = [
       'Sesuai untuk pengurus, ketua jabatan, penyelia, eksekutif hingga pekerja barisan hadapan',
     ],
   },
+  {
+    id: 'vid-pelan-peningkatan-prestasi',
+    src: '/assets/aistudio/Promosi-Pelan-Peningkatan-Prestasi_00cc01c6.mp4',
+    poster: '/images/site/poster_pelan_peningkatan_prestasi.jpg',
+    title: 'Pelan Peningkatan Prestasi (PIP)',
+    category: 'Pengurusan Prestasi & HR',
+    duration: '1:36',
+    format: 'Kursus 2 Hari',
+    description:
+      'Ringkasan promosi kursus 2 hari Pelan Peningkatan Prestasi (Performance Improvement Plan) — panduan sistematik mengurus pekerja berprestasi rendah secara adil, terdokumentasi dan selaras dengan jangkaan Mahkamah Perusahaan.',
+    highlights: [
+      '5 langkah utama: cari sebab dahulu, beritahu bertulis, pantau & rekod, bantu berubah dan nilai secara adil',
+      '9 modul merangkumi pekerja percubaan, prosedur PIP, kaunseling, coaching hingga penamatan mengikut prosedur',
+      'Mengurangkan risiko penamatan kerja dicabar melalui amaran, peluang pembaikan dan bukti yang lengkap',
+    ],
+  },
 ];
 
 export const TRAINING_GALLERY: MediaItem[] = [
