@@ -332,6 +332,38 @@ export const VIDEO_CLIPS: VideoClipItem[] = [
       'Mengurangkan risiko penamatan kerja dicabar melalui amaran, peluang pembaikan dan bukti yang lengkap',
     ],
   },
+  {
+    id: 'vid-mesra-pelanggan',
+    src: '/assets/aistudio/Promosi-Kursus-Mesra-Pelanggan_351bc02b.mp4',
+    poster: '/images/site/poster_mesra_pelanggan.jpg',
+    title: 'Kursus Mesra Pelanggan',
+    category: 'Khidmat Pelanggan & Komunikasi',
+    duration: '1:36',
+    format: 'Kursus 1 Hari',
+    description:
+      'Ringkasan promosi kursus 1 hari Kursus Mesra Pelanggan — membentuk minda positif, kawalan keadaan diri (state), bahasa badan serta komunikasi mesra di kaunter dan barisan hadapan agar pelanggan merasai pengalaman layanan yang dihargai.',
+    highlights: [
+      '6 modul: asas perkhidmatan, pemikiran positif, kawalan state, pandangan mata & senyuman',
+      'Teknik ucapan selamat, panggilan yang tepat, terima kasih dan menangani situasi sukar dengan rapport',
+      'Sesuai untuk pengurus, ketua unit, penyelia, perkeranian, pekerja kaunter dan penyambut tetamu',
+    ],
+  },
+  {
+    id: 'vid-self-motivation-at-work',
+    src: '/assets/aistudio/Promo-Self-Motivation-at-Work_a60fb40f.mp4',
+    poster: '/images/site/poster_self_motivation.jpg',
+    title: 'Self-Motivation & Improvement at Work',
+    category: 'Motivasi & Minda Positif',
+    duration: '1:36',
+    format: 'Kursus 1 Hari',
+    description:
+      'Ringkasan promosi kursus 1 hari Self-Motivation & Improvement at Work — membantu pekerja mengubah bingkai pemikiran (frame of mind), mengurus self-talk positif dan mengekalkan motivasi harian melalui gabungan motive serta tindakan.',
+    highlights: [
+      '6 modul: hubungan majikan–pekerja, 4 tanggungjawab kerja, frame of mind dan minda positif',
+      'Leading self merangkumi pemikiran, keadaan diri (state), komunikasi serta tingkah laku harian',
+      'Tiga soalan kuasa untuk menetapkan matlamat, makna kerja dan langkah tindakan seterusnya',
+    ],
+  },
 ];
 
 export const TRAINING_GALLERY: MediaItem[] = [
