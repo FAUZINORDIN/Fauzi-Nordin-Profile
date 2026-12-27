@@ -428,6 +428,38 @@ export const VIDEO_CLIPS: VideoClipItem[] = [
       'Laluan tindakan tatatertib jika tiada perubahan: nasihat, peringatan, surat tunjuk sebab & siasatan dalaman',
     ],
   },
+  {
+    id: 'vid-pengurusan-gaji-efektif',
+    src: '/assets/aistudio/Promosi-Pengurusan-Gaji-yang-Efektif_9bb14587.mp4',
+    poster: '/images/site/poster_pengurusan_gaji.jpg',
+    title: 'Pengurusan Gaji yang Efektif',
+    category: 'Penggajian & Akta Kerja',
+    duration: '1:36',
+    format: 'Untuk Pasukan & Pengurus HR',
+    description:
+      'Ringkasan promosi program Pengurusan Gaji yang Efektif mengikut undang-undang dan amalan industri — merangkumi takrif upah & ORP, potongan berkanun (KWSP, PERKESO, PCB), pematuhan Seksyen 19 Akta Kerja 1955 serta struktur gaji berasaskan produktiviti (PLWS).',
+    highlights: [
+      'Takrif upah & ORP, masa pembayaran (Seksyen 19 Akta Kerja 1955), hari rehat & cuti',
+      'Kiraan tepat potongan berkanun: KWSP, PERKESO dan cukai (PCB) serta rekod & audit gaji',
+      'Membina struktur tangga gaji dan sistem gaji berasaskan produktiviti (PLWS)',
+    ],
+  },
+  {
+    id: 'vid-effective-ojt',
+    src: '/assets/aistudio/Promosi-Effective-On-The-Job-Training_32c919d4.mp4',
+    poster: '/images/site/poster_ojt.jpg',
+    title: 'Effective On The Job Training',
+    category: 'Latihan & Penyeliaan',
+    duration: '1:36',
+    format: 'Untuk Ketua & Penyelia',
+    description:
+      'Ringkasan promosi program Effective On The Job Training — membimbing ketua dan penyelia melatih pekerja baharu dengan cara yang betul, sistematik dan boleh dinilai supaya staf benar-benar faham serta mampu melaksanakan tugasan.',
+    highlights: [
+      '4 proses latihan berstruktur: persediaan, demonstrasi, mencuba dan tindakan susulan',
+      '4 tahap penilaian hasil latihan: tindak balas, pembelajaran, tingkah laku dan hasil',
+      'Mengurus cabaran latihan termasuk perbezaan kadar belajar, persekitaran dan sikap peserta',
+    ],
+  },
 ];
 
 export const TRAINING_GALLERY: MediaItem[] = [
