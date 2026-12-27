@@ -460,6 +460,54 @@ export const VIDEO_CLIPS: VideoClipItem[] = [
       'Mengurus cabaran latihan termasuk perbezaan kadar belajar, persekitaran dan sikap peserta',
     ],
   },
+  {
+    id: 'vid-pentadbiran-perkeranian-ai',
+    src: '/assets/aistudio/Promosi-Kemahiran-Pentadbiran-dan-Perkeranian-dengan-AI_2a501480.mp4',
+    poster: '/images/site/poster_pentadbiran_perkeranian_ai.jpg',
+    title: 'Kemahiran Pentadbiran & Perkeranian dengan Bantuan AI',
+    category: 'Pentadbiran & A.I',
+    duration: '1:36',
+    format: 'Untuk Staf Pentadbiran & Kerani',
+    description:
+      'Ringkasan promosi program Kemahiran Pentadbiran & Perkeranian dengan bantuan AI — membantu staf pejabat menyiapkan kerja harian dengan lebih cekap sambil kekal teliti menyemak fakta dan melindungi maklumat sulit.',
+    highlights: [
+      'Prinsip utama: AI bantu menyediakan draf, anda menyemak, tanggungjawab akhir tetap pada anda',
+      'Rangka arahan (prompt) jelas: Peranan, Tugas, Konteks dan Format untuk surat, e-mel, minit, laporan, jadual & fail digital 5S',
+      'Kemahiran menyeluruh melangkaui AI: mengurus kendiri, kerja, ketua dan rakan sekerja serta menjaga kerahsiaan data',
+    ],
+  },
+  {
+    id: 'vid-pembuangan-kerja',
+    src: '/assets/aistudio/Promosi-Kursus-Pembuangan-Kerja_93f5b07c.mp4',
+    poster: '/images/site/poster_pembuangan_kerja.jpg',
+    title: 'Pembuangan Kerja: Kenapa, Bagaimana, Kesan & Penyelesaiannya',
+    category: 'Perhubungan Perusahaan & Undang-undang',
+    duration: '1:36',
+    format: 'Kursus 2 Hari',
+    description:
+      'Ringkasan promosi kursus 2 hari Pembuangan Kerja — membimbing majikan memahami sebab yang kukuh dan proses yang adil mengikut Akta Perhubungan Perusahaan 1967 supaya setiap keputusan penamatan dapat dipertahankan secara sah.',
+    highlights: [
+      'Jenis penamatan: notis/tanpa notis, retrenchment, sebab khas, salah laku, percubaan, kekecewaan kontrak, konstruktif & dipaksa letak jawatan',
+      'Proses Seksyen 20 APP 1967 (60 hari representasi, runding damai JPP, perbicaraan Mahkamah Perusahaan) & had gaji kebelakangan 24 bulan (12 bulan bagi percubaan)',
+      'Senarai semak sebelum surat penamatan: kenal pasti jenis penamatan, beri peluang membela diri, lengkapkan siasatan dan simpan semua rekod',
+    ],
+  },
+  {
+    id: 'vid-persaraan-berkualiti',
+    src: '/assets/aistudio/Promosi-Menuju-Persaraan-yang-Berkualiti_73902d38.mp4',
+    poster: '/images/site/poster_persaraan_berkualiti.jpg',
+    title: 'Menuju Persaraan yang Berkualiti',
+    category: 'Persaraan & Pembangunan Diri',
+    duration: '1:36',
+    format: 'Kursus 2 Hari',
+    description:
+      'Ringkasan promosi kursus 2 hari persediaan menamatkan perkhidmatan Menuju Persaraan yang Berkualiti — membantu bakal pesara merancang kehidupan, kewangan, kesihatan serta rutin mingguan yang bermakna selepas bersara.',
+    highlights: [
+      'Lapan bekalan persaraan: perjalanan hidup, mental, masa & aktiviti, kesihatan & stres, kewangan, ketenangan jiwa, wasiat & keusahawanan',
+      'Semakan kecukupan kewangan: tabungan, perbelanjaan, risiko pelaburan dan sumber pendapatan tambahan',
+      'Merancang semula jadual mingguan selepas bersara merangkumi senaman, pembelajaran, perniagaan, komuniti, hobi, keluarga & rehat',
+    ],
+  },
 ];
 
 export const TRAINING_GALLERY: MediaItem[] = [
