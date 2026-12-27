@@ -364,6 +364,22 @@ export const VIDEO_CLIPS: VideoClipItem[] = [
       'Tiga soalan kuasa untuk menetapkan matlamat, makna kerja dan langkah tindakan seterusnya',
     ],
   },
+  {
+    id: 'vid-motivasi-diri-tempat-kerja',
+    src: '/assets/aistudio/Promosi-Motivasi-Diri-di-Tempat-Kerja_cb8ffcef.mp4',
+    poster: '/images/site/poster_motivasi_diri.jpg',
+    title: 'Motivasi Diri & Penambahbaikan di Tempat Kerja',
+    category: 'Motivasi & Minda Positif',
+    duration: '1:36',
+    format: 'Kursus 1 Hari',
+    description:
+      'Ringkasan promosi versi Bahasa Melayu kursus 1 hari Motivasi Diri & Penambahbaikan di Tempat Kerja — membimbing peserta menukar bingkai pemikiran, menyedari self-talk positif dan menggerakkan motivasi melalui gabungan motif serta aksi.',
+    highlights: [
+      '6 modul: majikan–pekerja, 4 kewajipan kerja, kerangka pemikiran dan minda positif',
+      'Memimpin diri meliputi pemikiran, perasaan, kata-kata serta kelakuan setiap hari',
+      'Tiga soalan berkuasa untuk merancang matlamat, kepentingan dan langkah seterusnya',
+    ],
+  },
 ];
 
 export const TRAINING_GALLERY: MediaItem[] = [
