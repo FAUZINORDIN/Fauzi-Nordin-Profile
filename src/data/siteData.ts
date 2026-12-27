@@ -380,6 +380,22 @@ export const VIDEO_CLIPS: VideoClipItem[] = [
       'Tiga soalan berkuasa untuk merancang matlamat, kepentingan dan langkah seterusnya',
     ],
   },
+  {
+    id: 'vid-mencegah-gangguan-seksual',
+    src: '/assets/aistudio/Promosi-Mencegah-Gangguan-Seksual-di-Tempat-Kerja_60833c36.mp4',
+    poster: '/images/site/poster_gangguan_seksual.jpg',
+    title: 'Peranan Warga Kerja: Menangani & Mencegah Gangguan Seksual di Tempat Kerja',
+    category: 'Keselamatan & Akta Kerja',
+    duration: '1:36',
+    format: 'Untuk Semua Warga Kerja',
+    description:
+      'Ringkasan promosi program kesedaran menangani dan mencegah gangguan seksual di tempat kerja berdasarkan takrif Akta Kerja 1955 — membantu majikan dan semua warga kerja memahami bentuk gangguan, kewajipan undang-undang serta langkah mewujudkan persekitaran kerja yang selamat.',
+    highlights: [
+      'Bentuk gangguan menurut Akta Kerja 1955: lisan, bukan lisan, visual, isyarat dan fizikal',
+      'Kewajipan majikan mempamer notis & bertindak atas aduan (denda sehingga RM50,000 jika diabaikan)',
+      '5 modul: pendahuluan, definisi, pencegahan, prosedur aduan berahsia dan sokongan mangsa',
+    ],
+  },
 ];
 
 export const TRAINING_GALLERY: MediaItem[] = [
