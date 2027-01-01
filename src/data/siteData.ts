@@ -81,7 +81,7 @@ export const CONTACT_INFO = {
 };
 
 export const MY_INSIGHT: InsightItem = {
-  label: 'My Insight',
+  label: "Today's Reflection",
   date: '1 Januari 2027',
   time: '8:13 PG',
   greeting:

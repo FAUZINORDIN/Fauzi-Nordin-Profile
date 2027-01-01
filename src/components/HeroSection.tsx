@@ -58,10 +58,10 @@ export function HeroSection({ onOpenLightbox }: HeroSectionProps) {
                 </div>
               </div>
 
-              {/* My Insight Editorial Note anchored below avatar */}
+              {/* Today's Reflection Editorial Note anchored below avatar */}
               <aside
-                id="my-insight"
-                aria-label="My Insight"
+                id="todays-reflection"
+                aria-label="Today's Reflection"
                 className="relative mb-6 rounded-xl bg-white border border-[#E5E4DF] border-l-[3px] border-l-[#8A2851] px-4 py-3.5 shadow-[0_1px_2px_rgba(15,34,58,0.04)]"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
