@@ -1,5 +1,5 @@
-import { ArrowRight, ArrowUpRight, Expand } from 'lucide-react';
-import { CONTACT_INFO, HERO_METRICS, PORTRAITS } from '../data/siteData';
+import { ArrowRight, ArrowUpRight, CalendarClock, Expand, Quote } from 'lucide-react';
+import { CONTACT_INFO, HERO_METRICS, MY_INSIGHT, PORTRAITS } from '../data/siteData';
 import { ResilientImage } from './ResilientImage';
 import { LightboxSlide } from './LightboxModal';
 
@@ -20,7 +20,7 @@ export function HeroSection({ onOpenLightbox }: HeroSectionProps) {
           <div className="lg:col-span-7 flex flex-col justify-between py-2">
             <div>
               {/* Circular Avatar + Unboxed Kicker */}
-              <div className="flex items-center gap-4 mb-6">
+              <div className="flex items-center gap-4 mb-4">
                 <button
                   type="button"
                   onClick={() =>
@@ -57,6 +57,32 @@ export function HeroSection({ onOpenLightbox }: HeroSectionProps) {
                   </p>
                 </div>
               </div>
+
+              {/* My Insight Editorial Note anchored below avatar */}
+              <aside
+                id="my-insight"
+                aria-label="My Insight"
+                className="relative mb-6 rounded-xl bg-white border border-[#E5E4DF] border-l-[3px] border-l-[#8A2851] px-4 py-3.5 shadow-[0_1px_2px_rgba(15,34,58,0.04)]"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8A2851]">
+                    {MY_INSIGHT.label}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#6B7280] tabular-nums">
+                    <CalendarClock className="w-3.5 h-3.5 text-[#8A2851]/80 shrink-0" aria-hidden="true" />
+                    <time>
+                      {MY_INSIGHT.date} · {MY_INSIGHT.time}
+                    </time>
+                  </span>
+                </div>
+                <p className="text-xs sm:text-[13px] text-[#374151] leading-relaxed">
+                  {MY_INSIGHT.greeting}
+                </p>
+                <blockquote className="mt-2 pt-2 border-t border-[#F0EFEA] flex items-start gap-2 text-xs sm:text-[13px] italic font-medium text-[#0F223A] leading-snug">
+                  <Quote className="w-3.5 h-3.5 text-[#8A2851] shrink-0 mt-0.5" aria-hidden="true" />
+                  <p>“{MY_INSIGHT.quote}”</p>
+                </blockquote>
+              </aside>
 
               <h1
                 className="font-[family-name:var(--font-display)] font-semibold tracking-tight text-[#0F223A] text-balance leading-[1.12] mb-6"

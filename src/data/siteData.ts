@@ -57,6 +57,14 @@ export interface VideoClipItem {
   highlights: string[];
 }
 
+export interface InsightItem {
+  label: string;
+  date: string;
+  time: string;
+  greeting: string;
+  quote: string;
+}
+
 export const BRAND_LOGO = {
   src: '/images/site/img_01_75035c4375.png',
   alt: 'Fauzi Nordin Training, Coaching & Consulting Logo',
@@ -70,6 +78,16 @@ export const CONTACT_INFO = {
   hp: '019-397 0002',
   whatsappUrl: 'https://wa.me/60193970002',
   email: 'fauzinordin@hrconsultant.my',
+};
+
+export const MY_INSIGHT: InsightItem = {
+  label: 'My Insight',
+  date: '1 Januari 2027',
+  time: '8:13 PG',
+  greeting:
+    'Selamat Tahun Baru 2027! Semoga tahun baharu ini membuka lebih banyak ruang keberkatan, kesihatan yang baik, ketenangan jiwa dan kejayaan bermakna buat anda serta keluarga.',
+  quote:
+    'Masa depan organisasi dan diri kita dibina daripada keputusan jelas serta tindakan kecil yang konsisten hari ini.',
 };
 
 export const HERO_METRICS = [
