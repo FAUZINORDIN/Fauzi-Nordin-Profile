@@ -1,0 +1,98 @@
+{
+  "entities": {
+    "Reflection": {
+      "title": "Reflection",
+      "description": "Public editorial greeting and daily quote displayed beneath the profile icon on the homepage.",
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Short section label such as Today's Reflection or Coach's Note."
+        },
+        "date": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Display date string (e.g., 2 Januari 2027)."
+        },
+        "time": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Display time string (e.g., 8:20 PG)."
+        },
+        "greeting": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800,
+          "description": "Short personal greeting or note shown to visitors."
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400,
+          "description": "Featured inspirational quote."
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the verified admin who last updated the reflection."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last update."
+        }
+      },
+      "required": [
+        "label",
+        "date",
+        "time",
+        "greeting",
+        "quote",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Trusted administrator marker document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254,
+          "description": "Verified administrator email address."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was recorded."
+        }
+      },
+      "required": [
+        "email",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/reflections/{reflectionId}": {
+      "schema": {
+        "$ref": "#/entities/Reflection"
+      },
+      "description": "Stores the single public 'current' reflection document editable only by the verified site admin."
+    },
+    "/admins/{adminId}": {
+      "schema": {
+        "$ref": "#/entities/AdminUser"
+      },
+      "description": "Read-only admin allowlist keyed by UID, managed strictly via Firebase Console."
+    }
+  }
+}

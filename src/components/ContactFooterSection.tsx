@@ -1,9 +1,13 @@
 import { FormEvent, useState } from 'react';
-import { ArrowUpRight, CheckCircle2, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Lock, Mail, MapPin, Phone } from 'lucide-react';
 import { BRAND_LOGO, CONTACT_INFO } from '../data/siteData';
 import { ResilientImage } from './ResilientImage';
 
-export function ContactFooterSection() {
+interface ContactFooterSectionProps {
+  onOpenAdmin?: () => void;
+}
+
+export function ContactFooterSection({ onOpenAdmin }: ContactFooterSectionProps) {
   const [name, setName] = useState('');
   const [organization, setOrganization] = useState('');
   const [contact, setContact] = useState('');
@@ -278,6 +282,15 @@ export function ContactFooterSection() {
             <a href="#credentials" className="hover:text-[#0F223A]">Credentials</a>
             <a href="#articles" className="hover:text-[#0F223A]">Articles</a>
             <a href="#contact" className="hover:text-[#0F223A]">Contact</a>
+            <button
+              type="button"
+              onClick={() => onOpenAdmin?.()}
+              aria-label="Kemas kini Today's Reflection"
+              className="inline-flex items-center gap-1 text-[#6B7280] hover:text-[#8A2851] transition-colors cursor-pointer"
+            >
+              <Lock className="w-3 h-3" aria-hidden="true" />
+              <span>Admin</span>
+            </button>
           </div>
         </div>
       </footer>

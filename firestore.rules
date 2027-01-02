@@ -1,0 +1,78 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && (
+          request.auth.token.email == 'info@fauzinordin.com.my'
+          || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        );
+    }
+
+    function isValidReflection(data) {
+      return data.keys().hasAll(['label', 'date', 'time', 'greeting', 'quote', 'updatedBy', 'updatedAt'])
+        && data.keys().hasOnly(['label', 'date', 'time', 'greeting', 'quote', 'updatedBy', 'updatedAt'])
+        && data.label is string && data.label.size() >= 1 && data.label.size() <= 60
+        && data.date is string && data.date.size() >= 1 && data.date.size() <= 60
+        && data.time is string && data.time.size() >= 1 && data.time.size() <= 40
+        && data.greeting is string && data.greeting.size() >= 1 && data.greeting.size() <= 800
+        && data.quote is string && data.quote.size() >= 1 && data.quote.size() <= 400
+        && data.updatedBy is string && data.updatedBy.size() >= 1 && data.updatedBy.size() <= 128
+        && data.updatedBy.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.updatedBy == request.auth.uid
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    // Public single-document reflection read; admin-only create/update
+    match /reflections/{reflectionId} {
+      allow get: if isValidId(reflectionId) && reflectionId == 'current';
+      allow list: if false;
+
+      allow create: if isSignedIn()
+        && isValidId(reflectionId)
+        && reflectionId == 'current'
+        && isValidReflection(incoming())
+        && isVerifiedAdmin();
+
+      allow update: if isSignedIn()
+        && isValidId(reflectionId)
+        && reflectionId == 'current'
+        && isValidReflection(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['label', 'date', 'time', 'greeting', 'quote', 'updatedBy', 'updatedAt'])
+        && isVerifiedAdmin();
+
+      allow delete: if false;
+    }
+
+    // Admin allowlist managed strictly in Firebase Console
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && isValidId(adminId) && request.auth.uid == adminId;
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+  }
+}
