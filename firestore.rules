@@ -27,7 +27,7 @@ service cloud.firestore {
       return isSignedIn()
         && request.auth.token.email_verified == true
         && (
-          request.auth.token.email == 'info@fauzinordin.com.my'
+          request.auth.token.email.lower() == 'info@fauzinordin.com.my'
           || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
         );
     }

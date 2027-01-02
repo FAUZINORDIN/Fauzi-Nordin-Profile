@@ -6,6 +6,8 @@ import {
   ADMIN_EMAIL,
   auth,
   db,
+  FIRESTORE_DB_PATH,
+  FIRESTORE_REST_URL,
   googleProvider,
   handleFirestoreError,
   OperationType,
@@ -41,6 +43,98 @@ function normalizeField(value: string, maxLength: number): string {
   return value.trim().slice(0, maxLength);
 }
 
+function isOfflineError(error: unknown): boolean {
+  const msg = error instanceof Error ? error.message.toLowerCase() : String(error).toLowerCase();
+  const code =
+    typeof error === 'object' && error !== null && 'code' in error
+      ? String((error as { code?: unknown }).code ?? '').toLowerCase()
+      : '';
+  return (
+    code === 'unavailable' ||
+    msg.includes('the client is offline') ||
+    msg.includes('could not reach cloud firestore') ||
+    msg.includes('unavailable') ||
+    msg.includes('deadline-exceeded')
+  );
+}
+
+function parseReflectionFields(data: Record<string, unknown>): InsightItem {
+  return {
+    label: typeof data.label === 'string' && data.label.trim() ? data.label : MY_INSIGHT.label,
+    date: typeof data.date === 'string' && data.date.trim() ? data.date : MY_INSIGHT.date,
+    time: typeof data.time === 'string' && data.time.trim() ? data.time : MY_INSIGHT.time,
+    greeting:
+      typeof data.greeting === 'string' && data.greeting.trim() ? data.greeting : MY_INSIGHT.greeting,
+    quote: typeof data.quote === 'string' && data.quote.trim() ? data.quote : MY_INSIGHT.quote,
+  };
+}
+
+async function fetchReflectionViaRest(): Promise<InsightItem | null> {
+  const res = await fetch(`${FIRESTORE_REST_URL}/documents/${REFLECTION_PATH}`);
+  if (res.status === 404) {
+    return null;
+  }
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status}`);
+  }
+  const json = (await res.json()) as {
+    fields?: Record<string, { stringValue?: string }>;
+  };
+  if (!json.fields) {
+    return null;
+  }
+  return parseReflectionFields({
+    label: json.fields.label?.stringValue,
+    date: json.fields.date?.stringValue,
+    time: json.fields.time?.stringValue,
+    greeting: json.fields.greeting?.stringValue,
+    quote: json.fields.quote?.stringValue,
+  });
+}
+
+async function saveReflectionViaRest(
+  currentUser: User,
+  payload: Omit<InsightItem, never> & { updatedBy: string }
+): Promise<void> {
+  const idToken = await currentUser.getIdToken();
+  const docName = `${FIRESTORE_DB_PATH}/documents/${REFLECTION_PATH}`;
+  const res = await fetch(`${FIRESTORE_REST_URL}/documents:commit`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${idToken}`,
+    },
+    body: JSON.stringify({
+      writes: [
+        {
+          update: {
+            name: docName,
+            fields: {
+              label: { stringValue: payload.label },
+              date: { stringValue: payload.date },
+              time: { stringValue: payload.time },
+              greeting: { stringValue: payload.greeting },
+              quote: { stringValue: payload.quote },
+              updatedBy: { stringValue: payload.updatedBy },
+            },
+          },
+          updateTransforms: [
+            {
+              fieldPath: 'updatedAt',
+              setToServerValue: 'REQUEST_TIME',
+            },
+          ],
+        },
+      ],
+    }),
+  });
+
+  if (!res.ok) {
+    const body = await res.text();
+    throw new Error(`REST commit failed (${res.status}): ${body}`);
+  }
+}
+
 export function ReflectionProvider({ children }: { children: ReactNode }) {
   const [reflection, setReflection] = useState<InsightItem>(MY_INSIGHT);
   const [loadingReflection, setLoadingReflection] = useState(true);
@@ -66,34 +160,31 @@ export function ReflectionProvider({ children }: { children: ReactNode }) {
 
   const refreshReflection = useCallback(async () => {
     try {
+      const restResult = await fetchReflectionViaRest();
+      if (restResult) {
+        setDocExists(true);
+        setReflection(restResult);
+      } else {
+        setDocExists(false);
+      }
+      return;
+    } catch {
+      // Fall back to Firestore SDK if REST fetch fails unexpectedly
+    }
+
+    try {
       const snap = await getDoc(doc(db, REFLECTION_COLLECTION, REFLECTION_DOC_ID));
       if (snap.exists()) {
-        const data = snap.data();
         setDocExists(true);
-        setReflection({
-          label: typeof data.label === 'string' && data.label.trim() ? data.label : MY_INSIGHT.label,
-          date: typeof data.date === 'string' && data.date.trim() ? data.date : MY_INSIGHT.date,
-          time: typeof data.time === 'string' && data.time.trim() ? data.time : MY_INSIGHT.time,
-          greeting:
-            typeof data.greeting === 'string' && data.greeting.trim()
-              ? data.greeting
-              : MY_INSIGHT.greeting,
-          quote:
-            typeof data.quote === 'string' && data.quote.trim() ? data.quote : MY_INSIGHT.quote,
-        });
+        setReflection(parseReflectionFields(snap.data()));
       } else {
         setDocExists(false);
       }
     } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      if (
-        message.includes('the client is offline') ||
-        message.toLowerCase().includes('unavailable')
-      ) {
-        // Keep the bundled MY_INSIGHT default displayed while offline.
+      if (isOfflineError(error)) {
         setDocExists(false);
       } else {
-        console.warn('Unable to load latest reflection from Firestore:', message);
+        console.warn('Unable to load latest reflection from Firestore:', error);
       }
     } finally {
       setLoadingReflection(false);
@@ -101,7 +192,7 @@ export function ReflectionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    void refreshReflection();
+    void refreshReflection().finally(() => setLoadingReflection(false));
   }, [refreshReflection]);
 
   useEffect(() => {
@@ -129,44 +220,59 @@ export function ReflectionProvider({ children }: { children: ReactNode }) {
         throw new Error('Akses terhad kepada pentadbir yang disahkan sahaja.');
       }
 
-      const payload = {
+      const cleanFields = {
         label: normalizeField(draft.label, REFLECTION_LIMITS.labelMax),
         date: normalizeField(draft.date, REFLECTION_LIMITS.dateMax),
         time: normalizeField(draft.time, REFLECTION_LIMITS.timeMax),
         greeting: normalizeField(draft.greeting, REFLECTION_LIMITS.greetingMax),
         quote: normalizeField(draft.quote, REFLECTION_LIMITS.quoteMax),
         updatedBy: currentUser.uid,
-        updatedAt: serverTimestamp(),
       };
 
       if (
-        !payload.label ||
-        !payload.date ||
-        !payload.time ||
-        !payload.greeting ||
-        !payload.quote
+        !cleanFields.label ||
+        !cleanFields.date ||
+        !cleanFields.time ||
+        !cleanFields.greeting ||
+        !cleanFields.quote
       ) {
         throw new Error('Sila lengkapkan semua ruangan sebelum menyimpan.');
       }
 
-      const docRef = doc(db, REFLECTION_COLLECTION, REFLECTION_DOC_ID);
       try {
-        await setDoc(docRef, payload);
+        await saveReflectionViaRest(currentUser, cleanFields);
         setDocExists(true);
-      } catch (error) {
-        handleFirestoreError(
-          error,
-          docExists ? OperationType.UPDATE : OperationType.CREATE,
-          REFLECTION_PATH
-        );
+      } catch (restError) {
+        // Only fall back to Firestore SDK on network transport failure; surface permission errors directly
+        const restMsg = restError instanceof Error ? restError.message : String(restError);
+        if (restMsg.includes('403') || restMsg.includes('PERMISSION_DENIED')) {
+          handleFirestoreError(
+            restError,
+            docExists ? OperationType.UPDATE : OperationType.CREATE,
+            REFLECTION_PATH
+          );
+        }
+        try {
+          await setDoc(doc(db, REFLECTION_COLLECTION, REFLECTION_DOC_ID), {
+            ...cleanFields,
+            updatedAt: serverTimestamp(),
+          });
+          setDocExists(true);
+        } catch (sdkError) {
+          handleFirestoreError(
+            sdkError,
+            docExists ? OperationType.UPDATE : OperationType.CREATE,
+            REFLECTION_PATH
+          );
+        }
       }
 
       setReflection({
-        label: payload.label,
-        date: payload.date,
-        time: payload.time,
-        greeting: payload.greeting,
-        quote: payload.quote,
+        label: cleanFields.label,
+        date: cleanFields.date,
+        time: cleanFields.time,
+        greeting: cleanFields.greeting,
+        quote: cleanFields.quote,
       });
     },
     [docExists, isAdmin]

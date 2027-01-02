@@ -13,8 +13,11 @@ export const db = initializeFirestore(
 );
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
+googleProvider.setCustomParameters({ prompt: 'select_account' });
 
 export const ADMIN_EMAIL = 'info@fauzinordin.com.my';
+export const FIRESTORE_DB_PATH = `projects/${firebaseConfig.projectId}/databases/${firebaseConfig.firestoreDatabaseId}`;
+export const FIRESTORE_REST_URL = `https://firestore.googleapis.com/v1/${FIRESTORE_DB_PATH}`;
 
 export enum OperationType {
   CREATE = 'create',
@@ -73,7 +76,7 @@ async function testConnection() {
     await getDocFromServer(doc(db, 'test', 'connection'));
   } catch (error) {
     if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.error('Please check your Firebase configuration.');
+      console.warn('Firestore WebChannel is offline; REST fallback will be used automatically.');
     }
   }
 }

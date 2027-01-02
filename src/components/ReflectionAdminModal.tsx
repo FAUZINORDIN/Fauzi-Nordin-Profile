@@ -105,13 +105,51 @@ export function ReflectionAdminModal({ onClose }: ReflectionAdminModalProps) {
     setSavedMessage('');
   };
 
+  const formatAuthError = (err: unknown): string => {
+    const code =
+      typeof err === 'object' && err !== null && 'code' in err
+        ? String((err as { code?: unknown }).code ?? '')
+        : '';
+    switch (code) {
+      case 'auth/popup-blocked':
+        return 'Tetingkap log masuk disekat oleh pelayar. Benarkan pop-up atau buka laman web terus dalam Chrome/Safari.';
+      case 'auth/popup-closed-by-user':
+      case 'auth/cancelled-popup-request':
+        return 'Tetingkap log masuk ditutup sebelum selesai. Sila cuba lagi.';
+      case 'auth/unauthorized-domain':
+        return `Domain laman ini belum dibenarkan untuk log masuk Google (${code}). Hubungi pentadbir teknikal untuk menambah domain ini.`;
+      case 'auth/network-request-failed':
+        return 'Ralat rangkaian semasa menghubungi Google. Sila semak sambungan internet anda.';
+      case 'auth/operation-not-allowed':
+        return 'Log masuk Google belum diaktifkan pada projek Firebase ini.';
+      default:
+        return code
+          ? `Log masuk gagal (${code}). Sila cuba lagi atau buka laman terus di Chrome/Safari.`
+          : 'Log masuk gagal atau dibatalkan. Sila cuba lagi.';
+    }
+  };
+
+  const formatSaveError = (err: unknown): string => {
+    const raw = err instanceof Error ? err.message : String(err);
+    if (raw.includes('PERMISSION_DENIED') || raw.includes('403') || raw.includes('insufficient permissions')) {
+      return `Kebenaran ditolak oleh pangkalan data. Pastikan anda log masuk dengan akaun ${ADMIN_EMAIL} yang disahkan.`;
+    }
+    if (raw.includes('offline') || raw.includes('unavailable') || raw.includes('Failed to fetch')) {
+      return 'Sambungan ke pangkalan data terganggu. Sila semak internet anda dan cuba lagi.';
+    }
+    if (raw.includes('Sila lengkapkan')) {
+      return raw;
+    }
+    return `Tidak dapat menyimpan perubahan. (${raw.slice(0, 120)})`;
+  };
+
   const handleSignIn = async () => {
     setError('');
     setSigningIn(true);
     try {
       await signInAsAdmin();
-    } catch {
-      setError('Log masuk gagal atau dibatalkan. Sila cuba lagi.');
+    } catch (err) {
+      setError(formatAuthError(err));
     } finally {
       setSigningIn(false);
     }
@@ -131,8 +169,8 @@ export function ReflectionAdminModal({ onClose }: ReflectionAdminModalProps) {
     try {
       await saveReflection({ label, date, time, greeting, quote });
       setSavedMessage('Berjaya disimpan! Laman web anda kini telah dikemas kini secara langsung.');
-    } catch {
-      setError('Tidak dapat menyimpan perubahan. Pastikan anda log masuk dengan akaun pentadbir.');
+    } catch (err) {
+      setError(formatSaveError(err));
     } finally {
       setSaving(false);
     }
